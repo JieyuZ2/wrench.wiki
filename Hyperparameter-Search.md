@@ -105,6 +105,10 @@ grid_search(**, seeds=[1, 2, 3])
 
 Optuna provides timeout for the whole search process, however, we found sometimes it's important to kill a trial that takes too long. Therefore, `grid_search` provides a `trial_timeout` argument. If it's larger than 0, then a trial will be terminated after `trial_timeout` seconds. Note that this feature does not work for parallel search!
 
+# Early Stop the Search
+
+`grid_search` provides a `study_patience` argument, it allows to stop the search when the metric value does not improve for `study_patience` trials.
+
 # Get Default Search Space for Models
 
 For models implemented in Wrench, users could get the default search space by 
