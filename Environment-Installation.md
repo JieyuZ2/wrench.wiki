@@ -66,3 +66,9 @@ If you want to use [`learn_structure`](https://github.com/JieyuZ2/wrench/blob/ma
 ```
 conda install cvxpy==1.1.13
 ```
+
+For meta-learning
+
+```
+pip install higher
+```
