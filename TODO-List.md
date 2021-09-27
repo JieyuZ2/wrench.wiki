@@ -15,7 +15,7 @@
 * [MLC](https://github.com/microsoft/MLC)
 * [Learning-to-Reweight](https://arxiv.org/abs/1803.09050)
 
-### Noisy-tolerante Loss
+### Noisy-tolerant Loss
 
 * [GCE](https://github.com/AlanChou/Truncated-Loss)
 * [PeerLoss](https://github.com/gohsyi/PeerLoss)
