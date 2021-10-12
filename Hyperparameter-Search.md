@@ -111,6 +111,8 @@ Optuna provides timeout for the whole search process, however, we found sometime
 
 This feature is always coupled with the `min_trials`, to guarantee a minimum number of searched trials.
 
+Both `study_patience` and `min_trials` could be either float or int, if float, it's k% of the number of possible grids (not n_trials!).
+
 # Prune Less Promising Trial
 
 `grid_search` provides a `prune_threshold` argument, it allows to prune one trial when results returned by the first run is less promising, i.e., (best value - current value) > `prune_threshold` * best value.
