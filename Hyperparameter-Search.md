@@ -107,7 +107,13 @@ Optuna provides timeout for the whole search process, however, we found sometime
 
 # Early Stop the Search
 
-`grid_search` provides a `study_patience` argument, it allows to stop the search when the metric value does not improve for `study_patience` trials.
+`grid_search` provides a `study_patience` argument, it allows to stop the search when the metric value does not improve for `study_patience` consecutive trials.
+
+This feature is always coupled with the `min_trials`, to guarantee a minimum number of searched trials.
+
+# Prune Less Promising Trial
+
+`grid_search` provides a `prune_threshold` argument, it allows to prune one trial when results returned by the first run is less promising, i.e., (best value - current value) > `prune_threshold` * best value.
 
 # Get Default Search Space for Models
 
