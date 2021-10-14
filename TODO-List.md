@@ -5,7 +5,7 @@
 ### Weak Supervision with small labeled set
 
 * [ImplyLoss](https://openreview.net/forum?id=SkeuexBtDr) (done 09/25/2021)
-* [ASTRA](https://www.microsoft.com/en-us/research/uploads/prod/2021/03/NAACL2021_SelftrainWS_ASTRA.pdf)
+* [ASTRA](https://www.microsoft.com/en-us/research/uploads/prod/2021/03/NAACL2021_SelftrainWS_ASTRA.pdf) (done 10/14/2021)
 * [AMCL](http://cs.brown.edu/people/sbach/files/mazzetto-icml21.pdf)
 * [SPEAR](https://arxiv.org/pdf/2008.09887.pdf)
 
@@ -13,7 +13,7 @@
 
 * [Meta-Weight-Net](https://arxiv.org/abs/1902.07379) (done 09/25/2021)
 * [MLC](https://github.com/microsoft/MLC)
-* [Learning-to-Reweight](https://arxiv.org/abs/1803.09050)
+* [Learning-to-Reweight](https://arxiv.org/abs/1803.09050) (done 10/14/2021)
 
 ### Noisy-tolerant Loss
 
