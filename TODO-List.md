@@ -2,6 +2,10 @@
 
 **We only consider methods in published paper with public available code**
 
+### Weak Supervision
+
+* [WeaSEL](https://arxiv.org/abs/2107.02233) (done 10/15/2021)
+
 ### Weak Supervision with small labeled set
 
 * [ImplyLoss](https://openreview.net/forum?id=SkeuexBtDr) (done 09/25/2021)
