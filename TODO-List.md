@@ -12,6 +12,9 @@
 * [ASTRA](https://www.microsoft.com/en-us/research/uploads/prod/2021/03/NAACL2021_SelftrainWS_ASTRA.pdf) (done 10/14/2021)
 * [AMCL](http://cs.brown.edu/people/sbach/files/mazzetto-icml21.pdf)
 
+### Semi-Supervised Learning (as end models in Wrench)
+* [MeanTeacher](https://arxiv.org/abs/1703.01780) (done 10/21/2021)
+
 ### Learning with noisy labels (as end models in Wrench)
 
 * [Meta-Weight-Net](https://arxiv.org/abs/1902.07379) (done 09/25/2021)
