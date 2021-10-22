@@ -147,6 +147,82 @@ The `RelationDataset` has following feature extractors (`extract_fn` argument):
 
 `'bert'`: BERT-based feature extractor, based on [HuggingFace](https://huggingface.co/) and [R-BERT](https://github.com/monologg/R-BERT).
 
+# Sequence Tagging
+
+## SeqDataset 
+
+Each train/valid/test json file contains a dictionary:
+
+```
+{
+    "0":{
+        "label": ["B-PER", "O", "O", "O", "O", "O", "O", "O", "B-LOC", "I-LOC", "I-LOC", "O", "B-ORG", "I-ORG", "O"],
+        "weak_labels": "weak_labels": [["B-PER", "B-PER", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"], ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"], ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"], ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"], ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"], ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"], ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"], ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"], ["B-LOC", "B-LOC", "O", "O", "O", "B-LOC", "B-LOC", "B-MISC", "O", "O", "B-LOC", "B-LOC", "B-LOC", "B-LOC", "B-LOC", "B-LOC"], ["I-LOC", "I-LOC", "O", "O", "O", "I-LOC", "I-LOC", "I-MISC", "O", "O", "I-LOC", "I-LOC", "I-LOC", "I-LOC", "I-LOC", "I-LOC"], ["O", "I-LOC", "O", "O", "O", "I-LOC", "I-LOC", "I-MISC", "O", "O", "I-LOC", "I-LOC", "I-LOC", "I-LOC", "I-LOC", "I-LOC"], ["O", "I-LOC", "O", "O", "O", "O", "O", "I-MISC", "O", "O", "O", "O", "O", "O", "O", "O"], ["B-ORG", "B-ORG", "B-ORG", "B-ORG", "O", "O", "O", "I-MISC", "B-ORG", "B-ORG", "O", "O", "B-LOC", "B-LOC", "B-LOC", "B-LOC"], ["I-ORG", "I-ORG", "I-ORG", "I-ORG", "O", "O", "O", "I-MISC", "I-ORG", "I-ORG", "O", "O", "I-LOC", "I-LOC", "I-LOC", "I-LOC"], ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"]],
+        "data": {
+            "text": {"text": ["Gradsky", "has", "also", "performed", "as", "a", "tenor", "at", "New", "York", "City", "'s", "Carnegie", "Hall", "."]},
+        "len": 15
+        },
+    },
+    ...
+}
+```
+Note that different from the Classification dataset, each sentence in SeqDataset consists of a series of tokens. Hence, the `label` here is a list with the length equal to the sequence length. `weak_labels` is a list of weak labels where the i-th list stands for the weak labels for the i-th token. `len` stands for the length of the sequence.
+
+In addition, a `meta.json` file is required which basically contains metadata information (e.g. weak label sources, entity type, maximum number of tokens). An example of `meta.json` is on belows (for CoNLL03 dataset).
+
+```
+{
+    "train_size": 14041,
+    "valid_size": 3250,
+    "test_size": 3453,
+    "num_labels": 9,
+    "max_length": 124,
+    "lf": [
+        "BTC",
+        "core_web_md",
+        "crunchbase_cased",
+        "crunchbase_uncased",
+        "full_name_detector",
+        "geo_cased",
+        "geo_uncased",
+        "misc_detector",
+        "multitoken_crunchbase_cased",
+        "multitoken_crunchbase_uncased",
+        "multitoken_geo_cased",
+        "multitoken_geo_uncased",
+        "multitoken_wiki_cased",
+        "multitoken_wiki_uncased",
+        "wiki_cased",
+        "wiki_uncased"
+    ],
+    "num_lf": 16,
+    "entity_types": [
+        "PER",
+        "LOC",
+        "ORG",
+        "MISC"
+    ],
+    "lf_rec": [
+        "BTC",
+        "core_web_md",
+        "crunchbase_cased",
+        "crunchbase_uncased",
+        "full_name_detector",
+        "geo_cased",
+        "geo_uncased",
+        "misc_detector",
+        "multitoken_crunchbase_cased",
+        "multitoken_crunchbase_uncased",
+        "multitoken_geo_cased",
+        "multitoken_geo_uncased",
+        "multitoken_wiki_cased",
+        "multitoken_wiki_uncased",
+        "wiki_cased",
+        "wiki_uncased"
+    ],
+    "num_lf_rec": 16
+}
+```
 
 
 
