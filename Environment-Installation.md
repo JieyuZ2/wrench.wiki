@@ -29,7 +29,7 @@ conda install -c huggingface tokenizers=0.10.1 transformers=4.6.1
 Then install other conda packages 
 
 ```
-conda install pytorch cudatoolkit=10.2 -c pytorch
+conda install pytorch torchvision cudatoolkit=10.2 -c pytorch
 conda install scikit-learn
 conda install spacy==3.1.2
 conda install numba==0.43
