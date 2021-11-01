@@ -14,6 +14,12 @@ source activate wrench
 
 Remember to set `channel_priority: true` in your `.condarc`. 
 
+or
+
+```
+conda config --set channel_priority true
+```
+
 Install `transformers`
 
 ```
