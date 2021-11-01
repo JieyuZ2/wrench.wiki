@@ -55,7 +55,7 @@ pip install tensorboardx==1.4
 pip install snorkel==0.9.7
 pip install skweak==0.2.13
 pip install snorkel-metal==0.5.0
-pip install flyingsquid==0.0.0a0
+pip install git+https://github.com/HazyResearch/flyingsquid.git
 pip install pgmpy==0.1.14
 pip install numbskull==0.1.1
 ```
