@@ -2,7 +2,7 @@ First, you could try
 
 ```
 conda env create -f environment.yml
-source activate wrench
+conda activate wrench
 ```
 
 If it's not working, you can create a new conda enviroment and install the packages as below
